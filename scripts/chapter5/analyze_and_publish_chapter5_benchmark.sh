@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 python_bin="${PYTHON_BIN:-python}"
 configs=(
   config/experiments/chapter5_benchmark/05_benchmark_sentiment.json
