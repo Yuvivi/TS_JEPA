@@ -1,6 +1,24 @@
-# TS-JEPA: Joint Embedding Goes Temporal
+# TS-JEPA for financial time-series forecasting
 
-This repository implements TS-JEPA from ["Joint Embedding Goes Temporal"](https://openreview.net/forum?id=FIdbozebmy), presented at the NeurIPS Workshop on Time Series in the Age of Large Models.
+Can self-supervised pretraining improve stock forecasts over a naïve baseline? This master's thesis project tests that question on Nasdaq-100 stocks using price, volume, and optional news sentiment. It builds on the architecture introduced in [Joint Embedding Goes Temporal](https://openreview.net/forum?id=FIdbozebmy).
+
+The thesis experiments compare masking strategies and training objectives. They select configurations on chronological validation data before evaluating the selected configuration on held-out test data.
+
+The figure compares forecast error against the naïve baseline in the Chapter 5 benchmark. [Browse saved thesis results](thesis_results/) · [View Chapter 5 figures](figures/chapter5/)
+
+![Paired comparison of root mean squared forecast error against the naïve baseline](figures/chapter5/stage05_paired_rmse_vs_naive.png)
+
+## Reproduce the Chapter 5 workflow
+
+After [installing the dependencies](#installation), run this command from the repository root in the documented Conda environment. It checks the candidate commands without starting training.
+
+```bash
+conda run --no-capture-output -n ts-jepa python run_chapter5_staged.py --dry-run
+```
+
+For the full experiment, follow the [staged selection guide](doc/chapter5_staged_selection.md).
+
+## Model architecture
 
 ![TS-JEPA architecture](assets/jepa_architecture.png)
 
