@@ -1,0 +1,92 @@
+{
+  // Copy this file and replace both sets of parent IDs.
+  "schema_version": 1,
+  "selection_id": "chapter5_main",
+  "stages": [
+    {
+      "name": "preprocessing_normalization",
+      "candidates": [
+        {
+          "id": "preprocessing_window_return",
+          "config": "chapter5_candidates/01_preprocessing_window_return.json",
+          "validation_root": "../../results/01_preprocessing_window_return/random",
+          "strategy": "random"
+        },
+        {
+          "id": "preprocessing_train_zscore",
+          "config": "chapter5_candidates/01_preprocessing_train_zscore.json",
+          "validation_root": "../../results/01_preprocessing_train_zscore/random",
+          "strategy": "random"
+        }
+      ]
+    },
+    {
+      // Replace both parent IDs with the actual preprocessing-stage winner.
+      "name": "sentiment",
+      "candidates": [
+        {
+          "id": "sentiment_excluded",
+          "parent_candidate_id": "preprocessing_window_return",
+          "config": "chapter5_candidates/02_sentiment_excluded.json",
+          "validation_root": "../../results/02_sentiment_excluded/random",
+          "strategy": "random"
+        },
+        {
+          "id": "sentiment_included",
+          "parent_candidate_id": "preprocessing_window_return",
+          "config": "chapter5_candidates/02_sentiment_included.json",
+          "validation_root": "../../results/02_sentiment_included/random",
+          "strategy": "random"
+        }
+      ]
+    },
+    {
+      // Replace all parent IDs with the actual sentiment-stage winner.
+      "name": "architecture_context",
+      "candidates": [
+        {
+          "id": "shared_context_6",
+          "parent_candidate_id": "sentiment_included",
+          "config": "chapter5_candidates/03_shared_context_6_patches.json",
+          "validation_root": "../../results/03_shared_context_6_patches/random",
+          "strategy": "random"
+        },
+        {
+          "id": "shared_context_12",
+          "parent_candidate_id": "sentiment_included",
+          "config": "chapter5_candidates/03_shared_context_12_patches.json",
+          "validation_root": "../../results/03_shared_context_12_patches/random",
+          "strategy": "random"
+        },
+        {
+          "id": "shared_context_24",
+          "parent_candidate_id": "sentiment_included",
+          "config": "chapter5_candidates/03_shared_context_24_patches.json",
+          "validation_root": "../../results/03_shared_context_24_patches/random",
+          "strategy": "random"
+        },
+        {
+          "id": "local_long_context_6",
+          "parent_candidate_id": "sentiment_included",
+          "config": "chapter5_candidates/03_local_long_context_6_patches.json",
+          "validation_root": "../../results/03_local_long_context_6_patches/local_long",
+          "strategy": "local_long"
+        },
+        {
+          "id": "local_long_context_12",
+          "parent_candidate_id": "sentiment_included",
+          "config": "chapter5_candidates/03_local_long_context_12_patches.json",
+          "validation_root": "../../results/03_local_long_context_12_patches/local_long",
+          "strategy": "local_long"
+        },
+        {
+          "id": "local_long_context_24",
+          "parent_candidate_id": "sentiment_included",
+          "config": "chapter5_candidates/03_local_long_context_24_patches.json",
+          "validation_root": "../../results/03_local_long_context_24_patches/local_long",
+          "strategy": "local_long"
+        }
+      ]
+    }
+  ]
+}

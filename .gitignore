@@ -162,3 +162,14 @@ cython_debug/
 #.idea/
 
 logs/*
+data/MNIST/
+*.zip
+
+# Generated experiment output and disposable thesis-analysis staging.
+# Validated, shareable thesis snapshots belong under thesis_results/ instead.
+/results/
+/analysis_artifacts/
+/release_assets/
+/.worktrees/
+/archived_results/
+/achived/

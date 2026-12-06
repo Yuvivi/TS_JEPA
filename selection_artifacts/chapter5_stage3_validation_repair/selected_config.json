@@ -1,0 +1,157 @@
+{
+  "analysis": {
+    "allow_incomplete": false,
+    "models": [
+      "TS-JEPA",
+      "GRU",
+      "naive_last",
+      "drift",
+      "mean_context"
+    ],
+    "skip_plot": false
+  },
+  "common": {
+    "seeds": [
+      42,
+      44,
+      46
+    ],
+    "stocks": [
+      "NVDA",
+      "AAPL",
+      "AVGO",
+      "TSLA",
+      "WMT"
+    ]
+  },
+  "provenance": {
+    "aggregation_hierarchy": "seeds_within_stock_then_stocks",
+    "artifact_type": "frozen_chapter5_experiment_config",
+    "experiment_config_sha256": "f94b2051d96e35de1be757914633b3b4970b6397ba8c4291763dc621dda06ec2",
+    "final_evaluation_split": "test",
+    "git_commit": "893e2dc763995706b98ed82e480499c781dd6381",
+    "metric_split": "validation",
+    "ranking_rule": [
+      "rmse_ascending",
+      "direction_accuracy_descending",
+      "candidate_id_ascending"
+    ],
+    "schema_version": 1,
+    "selected_candidate_id": "shared_context_12",
+    "selection_id": "chapter5_final",
+    "selection_summary_sha256": "ffcda096bc790c93ef0e300f6ffdfb6ea9a4b145653d7394818d06a3494368b0",
+    "source_config": "/home/xujiang/TS_JEPA/config/experiments/chapter5_candidates/03_shared_context_12_patches.json",
+    "source_config_sha256": "262e2c9165276819b3f49f4c2cfd7c86646aa702f7bddce51e9eb8fa936487d5",
+    "source_config_signature": "afc29d4b16b6c81a80c2e79a634dc8cee178c8d06e012918c7fde10dfdd28241",
+    "stage_winners": [
+      {
+        "candidate_id": "preprocessing_window_return",
+        "stage": "preprocessing_normalization"
+      },
+      {
+        "candidate_id": "sentiment_included",
+        "stage": "sentiment"
+      },
+      {
+        "candidate_id": "shared_context_12",
+        "stage": "architecture_context"
+      }
+    ]
+  },
+  "runner": {
+    "checkpoint": {
+      "encoder_weights": "ema",
+      "selection": {
+        "mode": "best"
+      }
+    },
+    "download": {
+      "end_date": "2026-01-01",
+      "news": {
+        "chunk_days": 7,
+        "max_articles": null,
+        "request_delay": 0.5,
+        "skip": true
+      },
+      "skip": true,
+      "start_date": "2015-01-01",
+      "write_mode": "append"
+    },
+    "downstream": {
+      "context_size": 12,
+      "epochs": 501,
+      "evaluation_split": "test",
+      "forecast_horizon": 5
+    },
+    "execution": {
+      "dry_run": false,
+      "max_parallel_jobs": 2,
+      "max_seeds": 3,
+      "max_stocks": 5,
+      "verbose": false
+    },
+    "masking": {
+      "strategies": {
+        "random": {
+          "enabled": true
+        }
+      }
+    },
+    "objectives": {
+      "jepa": {
+        "loss": "rmse",
+        "weight": 1.0
+      },
+      "mae": {
+        "loss": "rmse",
+        "weight": 0.5
+      }
+    },
+    "output": {
+      "skip_combined_plot": false
+    },
+    "preprocessing": {
+      "custom": {
+        "feature_transform": "raw",
+        "features": {
+          "market": [
+            "Close",
+            "Volume",
+            "MA10",
+            "MA50"
+          ],
+          "sentiment": {
+            "columns": [
+              "sentiment_mean"
+            ],
+            "enabled": true
+          }
+        },
+        "forecast": {
+          "market_data": {
+            "enabled": false,
+            "name": "NASDAQ100"
+          },
+          "target": "relative_return"
+        },
+        "normalization": {
+          "method": "window_return",
+          "robust_zscore": {
+            "clip": 5.0
+          }
+        }
+      },
+      "preset": null
+    },
+    "pretraining": {
+      "epochs": 2001,
+      "skip": false,
+      "windows": {
+        "patch_size": 5,
+        "sampling_mode": "sliding_window",
+        "series_size": 60,
+        "stride": 5
+      }
+    }
+  }
+}
